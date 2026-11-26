@@ -156,6 +156,15 @@ Writing the results:
 - Captions state the setting, protocol and notation, plus at most one sentence of result. Do not repeat the discussion in captions.
 - Report uncertainty (CIs, n), support limits, and failure cases.
 
+Numbers in the text (keep the prose readable):
+- The text says what happened and how large it was; the table holds the values. Do not copy a table row into a sentence.
+- At most one headline number per claim, usually the primary metric's difference with one CI. Point to the table for secondary metrics and raw before/after values ("LPIPS and DISTS moved the same way; Table 4").
+- At most one bracketed interval per sentence. Never chain several intervals in a row.
+- Prefer ratios and plain words when they carry the point ("about a third lower", "five times the margin"). In the text use 2–3 significant digits; keep full precision in the tables.
+- State fixed settings (seeds, steps, strengths) once in Methods, then refer to them by name ("the model-card settings").
+- The contribution list in the Introduction carries at most one number per item, and does not repeat the Abstract.
+- Check density before submission: count numbers per 100 words in each Results subsection, excluding tables, captions and citations. Above about 12, or more than three or four CIs in one paragraph, revise. Every number removed from the text must still appear in a table or the supplement.
+
 Tables:
 - Caption above the table.
 - booktabs rules; no vertical lines; minimal horizontal lines.
@@ -230,6 +239,7 @@ Append this question list to the draft and answer each item with evidence from t
    - Does every module have a motivation?
    - Are terms and notation consistent?
    - Does each paragraph carry one message?
+   - Can a reader follow each Results paragraph without stopping at every number? (see "Numbers in the text")
 3. **Strength of results:**
    - Is the gain or finding meaningful, not marginal?
    - Is it consistent across datasets and settings?
