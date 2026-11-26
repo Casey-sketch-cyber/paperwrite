@@ -156,6 +156,20 @@ Writing the results:
 - Captions state the setting, protocol and notation, plus at most one sentence of result. Do not repeat the discussion in captions.
 - Report uncertainty (CIs, n), support limits, and failure cases.
 
+Numbers and readability in Results (agreed with Gemini after a dense draft):
+- The prose says what happened, why it matters and roughly how large it is; tables hold the exact values and secondary metrics. Never copy a table row into a sentence.
+- Open each paragraph with the finding; put denominators and procedural qualifiers after the main clause unless they set an essential scope.
+- Support each claim with at most one headline estimate, usually the primary metric's difference with its CI, and point to the table for the rest.
+- One quantitative comparison and at most one bracketed interval per sentence; split multi-metric or multi-cohort comparisons.
+- Give magnitude with plain ratios, multiples or rounded percentages ("about 45%", "five times the margin"). Any exact estimate kept in the text uses the same decimals as the table, so text and table never look inconsistent.
+- Define fixed configurations and experiment arms once in Methods under short names (cohort, varied factor, table), then use only the names.
+- Put robustness checks, exclusions and pilot corroborations in a short, signposted closing paragraph after the main result.
+- Link Results subsections with one sentence saying why the next check follows.
+- Split sentences over about 40 words or with nested parentheses and dashes.
+- The Introduction's contribution list holds at most one quantitative fact per item (one figure or one paired contrast) and does not repeat the Abstract.
+- When the text would list many intervals, consider a forest plot of paired effects with a zero line and the practical-margin band; group rows by reference and n, and put very different scales in separate panels.
+- Before submission, count numbers per 100 words in each Results subsection (excluding tables, captions and citations) and revise above about 12. Every number removed from the text must remain in a readable main or supplemental table, not only in raw data files.
+
 Tables:
 - Caption above the table.
 - booktabs rules; no vertical lines; minimal horizontal lines.
@@ -230,6 +244,7 @@ Append this question list to the draft and answer each item with evidence from t
    - Does every module have a motivation?
    - Are terms and notation consistent?
    - Does each paragraph carry one message?
+   - Can a reader follow each Results paragraph without stopping at every number? Are four or more limitations broken into labelled items?
 3. **Strength of results:**
    - Is the gain or finding meaningful, not marginal?
    - Is it consistent across datasets and settings?
