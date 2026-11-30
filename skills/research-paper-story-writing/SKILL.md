@@ -30,6 +30,7 @@ Core belief: a paper is accepted for its **story**: what new understanding reade
 9. **Abstract/Summary** (Section 4), written last from the finished story.
 10. **Title** (Section 4).
 11. **Repeat review and revision** until no major rejection risk remains.
+12. **Readability and flow pass, last** (Section 8, "Readability and flow"). Every accuracy fix adds qualifiers, counts and intervals, so a paper that passed review can still be hard to read. Measure and repair readability after the final accuracy round, and again whenever the venue changes.
 
 Timeline for a deadline (start at least 4 weeks ahead):
 - Week −4: fix the story, the contributions with their motivation, and the list of evidence; draft the Introduction.
@@ -112,6 +113,14 @@ Before writing the abstract, answer:
 Template V2 (recommended): task → challenge of prior approaches (around the challenge we solve) → one-sentence insight → one or two sentences on the contribution that realises it (name the technique; no step-by-step detail; no jumps) → benefits → key quantitative evidence.
 
 Template V3, for several contributions: one sentence per contribution, each naming its advantage.
+
+Plain-language abstract (learned when a correct abstract was still hard to read, even in translation):
+- Follow context → gap → "Here we" → results → answer to the gap (Mensh & Kording).
+- No internal labels or symbols (strategy codes, ΔX, A_min, dataset codes). Name things in words.
+- Define the core new metric in one plain sentence ("how much larger a home would need to be to work as well").
+- At most about six numbers, each one needed by the conclusion. Published abstracts in applied fields often carry one or two.
+- For a comparison, say what is compared and which way it errs before giving the size ("the 45 m² rule would rule out smaller homes that work; the two disagree in about half of cases"). Give a range together with what it ranges over.
+- Use the venue's word limit, but do not fill it: about 200–250 words reads best. Re-check the abstract whenever the venue changes.
 
 Title:
 - Write the keywords down first.
@@ -212,6 +221,57 @@ Discussion/Conclusion:
 - **Reverse outlining after each section.** Write the thesis, every topic sentence and the support points. Check that topic → thesis and support → topic. Rewrite or delete paragraphs that do not map.
 - If flow stays weak, add temporary headers and explicit transitions while revising, and remove them later.
 
+### Readability and flow (measure it; structure alone does not guarantee it)
+
+Peng's method makes the opening sentence of each paragraph right. Readers also need each paragraph to *close*, and each sentence to be easy to parse. Sources: Mensh & Kording, "Ten simple rules for structuring papers" (PLOS Comput Biol 2017); Gopen & Swan, "The science of scientific writing" (1990).
+
+**Paper level**
+- **One central message**, written down in one sentence. Every section serves it; side threads (solver benchmarks, surrogate models, extra cohorts) shrink to a sentence or move to the supplement.
+- **Write for a reader new to the topic**, and hold as few named quantities as possible.
+- **No zig-zag.** One topic in one place, and one name per concept. Names in the prose match the figure labels; if the prose uses plainer names, map them once ("the figures label these 'Static', 'Form only' and 'Form + time'"). Never reuse a name for a different sample.
+
+**Paragraph level: context → content → conclusion**
+- The first sentence says what the paragraph is about and links to what came before.
+- The middle holds the evidence, with only the numbers that carry the claim.
+- **The last sentence is the takeaway**: what the reader should now believe. Never end on a table pointer, a lower-bound technicality, a definition or a parenthesis.
+- Each Results subsection opens with one clause saying why this question follows from the last answer ("Which homes, then, gain?").
+- **Test:** the first and last sentences of every paragraph, read alone, give the whole argument.
+
+**Sentence level (Gopen & Swan)**
+- Old information first, new information last: the end of a sentence carries the emphasis.
+- Keep the subject and verb close; put the action in the verb, not in an abstract noun.
+- One idea per sentence. Split any sentence that carries a claim, a qualifier and a mechanism.
+- **Plain words first, label second:** "the switched strategy (S2)", never a bare "S2". In Results, Discussion and Conclusions use words instead of symbols (ΔEA, A_min); keep symbols in Methods equations and tables.
+- No more than three nouns in a row; prefer active voice, including in Methods.
+
+**Meaning before magnitude**
+- When comparing against a benchmark, name both classifications and the direction of disagreement, then give the rate.
+- Say what kind of benchmark it is (a normative proposal versus a statutory rule), and that a classification test is not a model of a regulator's decision.
+- For a negative or diagnostic result, lead with the question it answered ("could a quick geometry-only prediction replace layout testing? No"). Mark any explanation the test did not check as a likely reason, and scope the conclusion to what was tested.
+
+**Budget (prose only, excluding tables, captions, equations and citations)**
+
+| Measure | Target |
+| --- | --- |
+| Mean sentence length | ≤ 25 words (about 20–23 is comfortable) |
+| Sentences over 35 words | ≤ 15% (aim for under 5%) |
+| Longest sentence | ≤ 40–50 words, except lists |
+| Technical labels per 100 words in Results and Discussion | ≤ 2 |
+| Numbers per 100 words in Results | ≤ about 8–12 |
+
+Keep a small script in the repository that reports these per section, so co-writers can self-check.
+
+**Moving detail out without losing it**
+- Technical procedure (cleaning steps, solver settings, formal boundary cases, settings of auxiliary analyses) goes to a supplementary methods text (e.g. PLOS "S1 Text").
+- Secondary numbers go to tables, figure captions or supplementary legends.
+- After every move, check mechanically that no number or citation was lost or added.
+
+**Division of work that produced a readable paper**
+1. One writer rewrites the Abstract and Introduction as the style model.
+2. A co-writer revises the other sections against a per-paragraph table of "opening link → closing takeaway".
+3. The reviewer runs the budget script and the first-and-last-sentence test, checks every number and citation, and corrects any takeaway that overstates the evidence (e.g. a claim made from two showcase cases, or a mechanism applied to the wrong group).
+4. Optionally, a cold read: a reader with no context, such as a fresh chat, states the main finding in two sentences and lists the sentences they had to reread.
+
 ### Writing with LLM help (outline first)
 
 - Outline coarse to fine: section → subsection → paragraph → sentence. Know what every sentence will say before writing English. Chinese outlines are fine.
@@ -245,6 +305,7 @@ Append this question list to the draft and answer each item with evidence from t
    - Are terms and notation consistent?
    - Does each paragraph carry one message?
    - Can a reader follow each Results paragraph without stopping at every number? Are four or more limitations broken into labelled items?
+   - Does every paragraph end on its takeaway, and does the first-and-last-sentence read give the whole argument? Does the prose meet the readability budget (Section 8)? Do prose names match the figure labels?
 3. **Strength of results:**
    - Is the gain or finding meaningful, not marginal?
    - Is it consistent across datasets and settings?
@@ -275,6 +336,15 @@ Before submission, ask the supervisor or co-authors for as many critiques as pos
 - Editors look for interdisciplinary significance and what the field now understands differently. ML components need strong benchmarking.
 
 **MDPI:** Abstract of 200 words or fewer, IMRaD, Data Availability statement.
+
+**PLOS ONE:**
+- Judged on soundness, not novelty.
+- Abstract of 300 words or fewer; no keywords.
+- Funding, competing interests and data availability go in the submission form. Never put funding in the manuscript or Acknowledgments.
+- Figures are uploaded separately, with captions in the text after first citation.
+- Supporting information is labelled S1 Fig, S1 Table, S1 Text and S1 Dataset, with captions at the end of the manuscript.
+- Disclose AI tools used in the research itself (e.g. code), not only for language editing.
+- Table titles go above the tables; no colour or shading in tables; bold sparingly, explained in a note.
 
 **CV/ML conferences:** Abstract → Introduction with a contributions list → Related work → Method → Experiments (comparison, ablation, demo) → Conclusion with limitations.
 
