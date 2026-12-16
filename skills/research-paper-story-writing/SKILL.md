@@ -1,6 +1,6 @@
 ---
 name: "research-paper-story-writing"
-description: "Use when planning, drafting, revising or self-reviewing a research paper (story, title, abstract/summary, intro, methods, results, discussion, figures), especially empirical or computational journal papers."
+description: "Plan, draft, revise or review research papers, especially empirical studies and AI methods. Use for the argument, section structure, equations, figures, reporting results, supporting information and submission proofs."
 ---
 
 # Research paper story writing
@@ -17,28 +17,34 @@ Core belief: a paper is accepted for its **story**: what new understanding reade
 - A conditional, honest result ("helps only for X under Y") is a contribution. Report negative results and failures plainly, and turn them into understanding.
 - No paper is perfect. Do not stall on an unavailable validation. Bound the claim, state the scope, and use the evidence you have.
 
-## 1. Workflow (in this order)
+## 1. Workflow
 
-1. **Key content map** (Section 2). Fill it before any prose.
-2. **Figure 1 sketch** (pipeline/teaser, or the graphical abstract for Cell Press), drawn with FigGenie or in PowerPoint (Section 6, Figures). It must show what is new, not the whole system.
+For a new paper, use the sequence below to plan the work. For a revision, start with the requested section or artifact and check the claims it affects. Respect the author's source format and the venue's required order.
+
+**Decide what the reader needs to learn.** Write the advance in one sentence and identify its strongest test. Keep only distinct contributions that change what readers can do or know. Treat the benchmark, diagnostics and engineering steps as supporting evidence unless each has an independent contribution and test.
+
+**Choose the reading order separately from the drafting order.** For a methods paper with a flexible format, a useful five-part outline is Introduction → Related work → Proposed method → Experiments and results → Discussion and conclusion. Put the closest alternatives and the unresolved technical difference before the method. Separate the conclusion or integrate related work into the introduction when the venue or argument calls for it. In an empirical paper, follow the research question and design. Check that a reader can locate the mechanism, the comparison that tests it and the answer from the headings alone.
+
+1. **Key content map** (Section 2). For a new paper, complete it before drafting.
+2. **Figure 1 sketch**, when helpful. Show the change that explains the result (Section 6).
 3. **Story and Introduction outline**: think backward, then forward (Section 3). At the same time, list the evidence each claim needs (Section 6).
-4. **Methods outline, then Methods draft.** Use `\todo{}` for open details.
+4. **Methods outline, then Methods draft.** Record unresolved details in working notes.
 5. **Results/Experiments outline, then draft**, with figures, tables and captions.
 6. **Polish Figure 1 and make the teaser or graphical abstract.**
-7. **Related work** (a separate section, or folded into the Introduction for journals).
+7. **Related work.** Check the positioning against the closest papers and revise the gap if necessary.
 8. **Adversarial review** (Section 9); revise the Introduction, Methods and Results.
 9. **Abstract/Summary** (Section 4), written last from the finished story.
 10. **Title** (Section 4).
 11. **Repeat review and revision** until no major rejection risk remains.
 12. **Readability and flow pass, last** (Section 8, "Readability and flow"). Every accuracy fix adds qualifiers, counts and intervals, so a paper that passed review can still be hard to read. Measure and repair readability after the final accuracy round, and again whenever the venue changes.
 
-Timeline for a deadline (start at least 4 weeks ahead):
+Example timeline for a four-week deadline
 - Week −4: fix the story, the contributions with their motivation, and the list of evidence; draft the Introduction.
 - Week −3: freeze Figure 1; draft the Methods framework; send the Introduction and Methods to the supervisor.
 - Week −2: draft Results, Abstract and Related work.
-- Week −1: revise, polish figures, make the demo or graphical abstract.
+- Week −1: revise the text, check figures and proofs, and prepare any required graphical abstract or demo.
 
-## 2. Key content map (fill this first)
+## 2. Key content map for a full paper
 
 | Key content | Question to answer | Feeds |
 |---|---|---|
@@ -98,7 +104,7 @@ Solution paragraph:
 
 The Introduction must say concretely what was done, not only abstract insight.
 
-Forbidden pattern: presenting a naive solution and then patching it step by step. It makes the work look incremental and obvious, even when it is not.
+Explain a sequence of design changes through the technical obstacle each resolves. Preserve a simple baseline when its failure is evidence for the mechanism.
 
 Then give a short evidence summary and a contributions list (2–4 items, each a verifiable claim).
 
@@ -118,12 +124,13 @@ Plain-language abstract (learned when a correct abstract was still hard to read,
 - Follow context → gap → "Here we" → results → answer to the gap (Mensh & Kording).
 - No internal labels or symbols (strategy codes, ΔX, A_min, dataset codes). Name things in words.
 - Define the core new metric in one plain sentence ("how much larger a home would need to be to work as well").
-- At most about six numbers, each one needed by the conclusion. Published abstracts in applied fields often carry one or two.
+- Keep the estimates that establish the main result. Identify the comparator and give the available uncertainty. Flag missing information in author notes. Never invent a comparator or infer significance from a change in means.
 - For a comparison, say what is compared and which way it errs before giving the size ("the 45 m² rule would rule out smaller homes that work; the two disagree in about half of cases"). Give a range together with what it ranges over.
-- Use the venue's word limit, but do not fill it: about 200–250 words reads best. Re-check the abstract whenever the venue changes.
+- Recheck the venue's word limit. Give space to a failed primary endpoint, a material harm or a trade-off that changes the answer. Keep secondary diagnostics with their evidence in Results. Cut announcements such as “This limitation is discussed in the supplement.”
+- Test the title and abstract together. A gain on one measure supports a claim about that measure. Drop any broader promise the experiments do not establish.
 
 Title:
-- Write the keywords down first.
+- Name the problem or capability that changed. Use a metric in the title only if the measurement itself is the contribution. Test whether the title still describes the work without internal method or experiment codes.
 - The title decides which reviewers you attract.
 - Make it informative: technique, task and problem solved.
 - Empirical journals (Cell Press style) favour a declarative finding ("X does Y only when Z") over a method name.
@@ -141,7 +148,13 @@ Structure:
   2. **Design:** data structures plus the forward process. "Given [input], we first..., then..., finally obtain [output]."
   3. **Technical advantage:** why this design helps.
 - Draft the design first, then add the motivation and the advantage.
-- Implementation details (hyperparameters, normalisation, budgets) go at the end, or in STAR Methods or a supplement.
+- Give the choices needed to interpret the comparison, including what varies, controls, the unit of analysis and how repeated runs enter the estimate. Explain any setting chosen on the evaluation data. Route other implementation details by purpose (Section 8).
+
+### Making a computational method checkable
+
+- Trace one example from the input representation through the distinctive operation to the output. Give an equation or precise pseudocode wherever words leave multiple plausible implementations. Useful targets include the update rule, a constraint, the evaluation metric and the aggregation over samples.
+- Introduce each equation with the question it answers. Define symbols, dimensions or units, index ranges and boundary cases that matter. Explain the effect of the operation in words. Check the expression against the implementation on a small example, including a case at the boundary.
+- For example, three runs per item can yield one mean per item followed by paired differences between methods. Identify the independent items and how you calculated uncertainty. Verify the actual order of averaging, ratios and thresholding before writing the formula. Avoid decorative textbook equations and invented objectives for training-free methods.
 
 Check the methods afterwards:
 - Reverse-outline them.
@@ -152,7 +165,7 @@ Check the methods afterwards:
 
 Plan the evidence from the claims:
 - **Claims → contributions → one validation analysis per contribution.**
-- **Pipeline → modules and key parameters → one ablation or sensitivity analysis each.**
+- Match each causal claim about a module to an ablation or sensitivity analysis. Without an isolating comparison, describe the observed change and qualify the explanation.
 
 Answer three questions:
 1. Is it better than, or different from, the alternatives? (comparisons and replication)
@@ -162,8 +175,8 @@ Answer three questions:
 Writing the results:
 - In journal Results, each subsection heading states a finding (a claim), and the text gives the evidence.
 - Order the subsections by the story, not by the order the experiments were run.
-- Captions state the setting, protocol and notation, plus at most one sentence of result. Do not repeat the discussion in captions.
-- Report uncertainty (CIs, n), support limits, and failure cases.
+- Captions identify what the panels compare, the unit, any transformations, uncertainty and how to read the marks. Keep production history, export settings and reviewer-facing explanations out of captions. Follow venue rules for disclosures and attribution.
+- Report uncertainty, independent sample counts, and material failures. Identify prespecified tests separately from post-hoc checks. Track which data informed tuning and whether a tested setting was adopted. A retrospective sweep on held-out cases remains a post-hoc analysis. If it informed selection, disclose reuse and reassess independence.
 
 Numbers and readability in Results (agreed with Gemini after a dense draft):
 - The prose says what happened, why it matters and roughly how large it is; tables hold the exact values and secondary metrics. Never copy a table row into a sentence.
@@ -176,22 +189,26 @@ Numbers and readability in Results (agreed with Gemini after a dense draft):
 - Link Results subsections with one sentence saying why the next check follows.
 - Split sentences over about 40 words or with nested parentheses and dashes.
 - The Introduction's contribution list holds at most one quantitative fact per item (one figure or one paired contrast) and does not repeat the Abstract.
-- When the text would list many intervals, consider a forest plot of paired effects with a zero line and the practical-margin band; group rows by reference and n, and put very different scales in separate panels.
-- Before submission, count numbers per 100 words in each Results subsection (excluding tables, captions and citations) and revise above about 12. Every number removed from the text must remain in a readable main or supplemental table, not only in raw data files.
+- In an empirical study with many estimated differences, consider a forest plot with a reference line, and distinguish any prespecified practical margin from zero. In an AI-methods paper, readers expect one bar per method or a line along an ordered variable; show the same intervals as error bars rather than as a forest plot.
+- Use the prose budget in Section 8 to spot dense passages. Keep essential estimates and uncertainty readable in the text or a cited table. Check the table again after any move.
 
-Tables:
-- Caption above the table.
-- booktabs rules; no vertical lines; minimal horizontal lines.
-- Metric direction and units in the headers; consistent decimals.
-- One message per table; highlight key numbers subtly.
+### Tables and data figures
 
-Figures:
-- First impression decides reviews. Use a beautiful teaser or pipeline figure, clean result plots and tidy layout.
-- The pipeline figure highlights what is new; the text makes it understandable.
-- A framework figure is not there to make the reader understand; it is there to make the novelty stand out, and the text does the explaining (Peng Sida). So the figure holds pictures, shapes and short names (model names, two- or three-word panel titles), no explanatory sentences and, as a rule, no numbers: numbers go in the caption and the text. Mark what is new by colour and position, and leave everything else white and grey.
-- Draw the pipeline and teaser figures with [FigGenie](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) (MIT): brief, spec, exemplars of the venue's Figure 1s, a hand-written SVG in pt, then `check.py` until the lint reports 0 errors and the rendered PNG has been looked at. Export PDF for the paper (`embed_fonts.py`, `export_pdf.py`) and an editable PowerPoint copy (`svg2pptx.py`), which keeps Peng Sida's practice of PowerPoint pipeline figures; strip the theme shadow that svg2pptx inherits. Follow its print rules (body 6.5 pt, at most three sizes, nothing below 6 pt) and give red/green verdicts a tick or cross as well. Its exemplar figures and parts are cut from other papers: study them, never paste them into a figure.
-- Without FigGenie, draw the pipeline and teaser figures in PowerPoint (or Keynote): native shapes, text boxes and arrows, with result thumbnails embedded as images. Keep the editable `.pptx` in the repository next to the paper and export PDF for submission. Do not draw pipeline figures with plotting libraries or Mermaid; use scripts only for data plots.
-- Place single-column figures in the right column where the layout allows.
+- Choose the graphic from the comparison. For a few discrete methods, use grouped bars with a meaningful zero baseline when magnitude matters. Show uncertainty where supported. Use lines for an ordered variable such as budget or step count. Keep scatter plots for associations, paired plots for within-item changes and interval plots for effects. Never connect unrelated method names into a trend. Check whether an average hides failure cases.
+- For qualitative comparisons, align cases, viewpoints, crops and display scales across methods. Explain the selection rule. Keep examples separate from evidence about frequency.
+- Use the same descriptive names in the figures, prose and tables. Give units and the preferred direction in headers. Match the precision of repeated exact results. Select it by metric so rounding preserves meaningful distinctions, particularly near thresholds.
+- Compute contrasts, rankings and decisions from the underlying estimates. If only rounded means are available, report them as supplied. Do not reconstruct an exact paired difference, test result or interval from the printed cells.
+- Where allowed, use restrained bold for the proposed method's focal results or for column bests. State which convention applies and treat ties consistently. A highlighted proposed result can be worse on another metric. Report significance only from a stated test.
+- Check the rendered figure and table at final size. Verify axis limits, legends, labels, error bars, symbols, clipping and grayscale contrast. Follow venue typography and table rules.
+
+### Framework figures
+
+- The reader should be able to trace inputs, the distinctive operation and outputs. Use short labels, position and a consistent visual cue to identify the change. Put implementation detail in the method. Keep dimensions or parameters in the diagram when they explain the transformation.
+- Use the author's editable source and preferred tools when specified. The following workflows are options.
+
+- If using [FigGenie](https://github.com/Sleepy-Avacado/FigGenie-paper-diagram-skill) (MIT), prepare the brief and specification, draw an original SVG in points, run `check.py` and inspect the rendered PNG. Use `embed_fonts.py` and `export_pdf.py` for PDF, and `svg2pptx.py` for an editable presentation. Check for inherited shadows. Apply its print defaults only if consistent with the venue. Use other papers as design references without copying their artwork.
+- For PowerPoint or Keynote, keep shapes, text and arrows editable. Insert thumbnails as images. Keep the editable source with the project and export to the required format. Reserve plotting scripts for data figures. Check label sizes at print scale and add symbols for cues that would otherwise depend on colour alone.
+- Decide figure placement from the venue template and reading order.
 
 ## 7. Related work and Discussion
 
@@ -202,10 +219,11 @@ Related work:
 
 Discussion/Conclusion:
 - Restate the problem and key idea, the strongest evidence, and the practical impact or new understanding.
-- **Limitations are mandatory.** Frame them as scope boundaries set by the task or setting (data regime, assumptions, deployment scope) and the future work they suggest.
-- Do not list technical defects. Something is a defect only if the work is worse than the current state of practice on a key metric; otherwise it is a scope boundary. When a scope boundary can be stated as a design choice in Methods ("X measures A, not B"), say it there, and keep the Limitations sentence short and pointed to future work.
-- Focus the paper on its one central point and make that logic tight. A paper does not need to cover every angle.
-- Distinguish a scope limitation from a defect, i.e. losing on a key metric versus the current state of the art. If there is a real defect, state it honestly and bound the claim.
+- Ask what would change the conclusion or decision. State the disadvantage, the conditions under which it occurs and its consequence. Distinguish an untested explanation from a measured cause. When a non-inferiority test fails, say that non-inferiority was not established. Check the interval and prespecified margin before drawing further conclusions.
+- Describe routine scope choices such as hardware, one test geometry or an excluded downstream operation once in Methods. Return to one in Discussion only if it affects the inference. If the claim concerns preferences, missing human evaluation matters. If it concerns measured alignment, avoid implying a preference result.
+- Drop defensive inventories of unattempted work, labels such as “scope boundary” and promises to explain a weakness elsewhere. Retain required limitations sections and evidence that narrows or contradicts the main conclusion.
+
+**Example.** Suppose a method reduces seam error but misses a secondary texture criterion. Write “The method reduced seam error but missed the texture criterion near one fold.” Give the estimate, criterion and uncertainty in Results. If texture was a co-primary endpoint, also report the missed criterion in the abstract. Cut “this limitation is discussed below.”
 
 ## 8. Paragraph and sentence craft
 
@@ -233,7 +251,7 @@ Peng's method makes the opening sentence of each paragraph right. Readers also n
 **Paragraph level: context → content → conclusion**
 - The first sentence says what the paragraph is about and links to what came before.
 - The middle holds the evidence, with only the numbers that carry the claim.
-- **The last sentence is the takeaway**: what the reader should now believe. Never end on a table pointer, a lower-bound technicality, a definition or a parenthesis.
+- End the paragraph on the implication or the observation that carries it. Remove empty summaries and bare pointers. Do not force a takeaway onto each step of a procedure.
 - Each Results subsection opens with one clause saying why this question follows from the last answer ("Which homes, then, gain?").
 - **Test:** the first and last sentences of every paragraph, read alone, give the whole argument.
 
@@ -241,7 +259,7 @@ Peng's method makes the opening sentence of each paragraph right. Readers also n
 - Old information first, new information last: the end of a sentence carries the emphasis.
 - Keep the subject and verb close; put the action in the verb, not in an abstract noun.
 - One idea per sentence. Split any sentence that carries a claim, a qualifier and a mechanism.
-- **Plain words first, label second:** "the switched strategy (S2)", never a bare "S2". In Results, Discussion and Conclusions use words instead of symbols (ΔEA, A_min); keep symbols in Methods equations and tables.
+- Explain each concept in everyday terms before introducing a label. Say what the metric measures and which direction is better. Keep symbols close to equations and tables. On a first read, can someone unfamiliar with the project explain the result without looking up a code?
 - No more than three nouns in a row; prefer active voice, including in Methods.
 
 **Meaning before magnitude**
@@ -259,28 +277,33 @@ Peng's method makes the opening sentence of each paragraph right. Readers also n
 | Technical labels per 100 words in Results and Discussion | ≤ 2 |
 | Numbers per 100 words in Results | ≤ about 8–12 |
 
-Keep a small script in the repository that reports these per section, so co-writers can self-check (a copy is in github.com/Casey-sketch-cyber/paperwrite, `tools/readability_report.py`).
+Use these figures as diagnostics for English prose. A correct qualification takes priority over the budget. For Markdown, the repository provides `tools/readability_report.py`. For LaTeX, inspect rendered prose or a clean text export so markup and equations do not distort the counts.
 
-**Moving detail out without losing it**
-- Technical procedure (cleaning steps, solver settings, formal boundary cases, settings of auxiliary analyses) goes to a supplementary methods text (e.g. PLOS "S1 Text").
-- Secondary numbers go to tables, figure captions or supplementary legends.
-- After every move, check mechanically that no number or citation was lost or added.
+### Main text, supplement, repository and archive
 
-**Division of work that produced a readable paper**
+Assign each item by asking who needs it and what they are trying to check.
+
+- **Main text.** Keep the reasoning, decisive comparisons, definitions and any adverse finding that changes the conclusion. A reader should be able to evaluate the central argument without running code.
+- **Supporting information.** Give each item a question the main text raises. Supply the extra comparison, derivation, robustness check, failure example or underlying table that answers it. State what was tested and what the result changes. Define units, samples and labels locally. Omit a supplemental narrative when a labelled table or figure answers the question. Cite each item in the paper and check both directions.
+- **Code repository.** Put commands, paths, environments, full configurations, pinned revisions, checksums and troubleshooting in a reproducibility guide. Retain settings essential to interpretation in the paper, with a stable pointer to implementation details. Explain what a checksum verifies wherever a reader needs one.
+- **Data archive.** Check current venue and field requirements. Map each reported finding to its necessary underlying data, metadata and methods, including required image examples. Distinguish recalculating statistics from measured values, measuring again from source images, and rerunning the generator. Identify the smallest sufficient download for each task and test it in a clean directory. Index larger files by case and condition when useful. A successful table rebuild establishes only that step.
+- Keep the same cohort names, seeds, analysis status and sample counts across all four places. When moving material, verify the surviving claims, citations and cross-references. Respect rights, anonymity and the requested release status. A reserved DOI or saved draft alone does not establish public availability.
+
+### Optional division of work for a full revision
 1. One writer rewrites the Abstract and Introduction as the style model.
 2. A co-writer revises the other sections against a per-paragraph table of "opening link → closing takeaway".
 3. The reviewer runs the budget script and the first-and-last-sentence test, checks every number and citation, and corrects any takeaway that overstates the evidence (e.g. a claim made from two showcase cases, or a mechanism applied to the wrong group).
 4. Optionally, a cold read: a reader with no context, such as a fresh chat, states the main finding in two sentences and lists the sentences they had to reread.
 
-### Writing with LLM help (outline first)
+### Writing with LLM help
 
-- Outline coarse to fine: section → subsection → paragraph → sentence. Know what every sentence will say before writing English. Chinese outlines are fine.
+- When drafting from scratch, plan sections, then paragraphs, then key sentences. For a local edit, identify the intended claim and revise in place. A Chinese outline can guide English prose.
 - Write each sentence from its outline line, then polish with mixed Chinese and English prompts ("把这句改得更学术、更简洁: ..."), or ask for word choices. Finally polish it yourself.
 - Refine the outline while writing: clear paragraphs come from repeatedly revised outlines.
 
 ### Revision loop for any section or paragraph
 
-1. **Encode** the raw text into a high-level outline.
+1. Identify the point of the passage. For longer revisions, reverse-outline its argument.
 2. **Analyse:** does the outline express what we want to say (design and motivation)? Is the logic smooth? An LLM can help find jumps.
 3. **Improve** the outline.
 4. **Decode** it back into English.
@@ -292,7 +315,7 @@ For sentence flow, check each pair of sentences:
 
 ## 9. Adversarial self-review (before every submission)
 
-Append this question list to the draft and answer each item with evidence from the paper. Mark each `pass`, `needs revision` or `needs new analysis`.
+Keep this review in working notes. For each relevant question, cite the evidence and record whether the claim is supported, needs revision or requires further analysis.
 
 1. **Contribution:**
    - What new knowledge do readers gain?
@@ -300,16 +323,16 @@ Append this question list to the draft and answer each item with evidence from t
    - Is the idea non-obvious, or is the gain predictable?
    - Which novelty type do we claim: task, metric, pipeline, module, design choice, finding or insight?
 2. **Clarity:**
-   - Is the work reproducible from the text?
+   - Can readers understand the method from the text and reproduce the stated results using the indicated materials?
    - Does every module have a motivation?
    - Are terms and notation consistent?
    - Does each paragraph carry one message?
-   - Can a reader follow each Results paragraph without stopping at every number? Are four or more limitations broken into labelled items?
-   - Does every paragraph end on its takeaway, and does the first-and-last-sentence read give the whole argument? Does the prose meet the readability budget (Section 8)? Do prose names match the figure labels?
+   - Does each headline number have a clear comparator? Does each limitation change the interpretation or address a venue requirement?
+   - Does reading paragraph openings and endings reveal the argument? Where do long sentences or dense numbers impede it? Do prose names match the figure labels?
 3. **Strength of results:**
    - Is the gain or finding meaningful, not marginal?
    - Is it consistent across datasets and settings?
-   - Are failures reported?
+   - Are adverse results visible in proportion to their importance? Are exploratory findings labelled consistently in all versions?
 4. **Completeness:**
    - Are the key comparisons, baselines and metrics present?
    - Are the sensitivity analyses there?
@@ -320,11 +343,13 @@ Append this question list to the draft and answer each item with evidence from t
    - Is it robust without per-case tuning?
    - Do the benefits outweigh the new limitations?
 
-**Hard rule:** every claim, especially in the Abstract and Introduction, must be correct and supported by a result. Otherwise add evidence, or weaken or remove the claim. Every number must trace to a committed result file.
+**Evidence check.** Trace each original result to a versioned table, dataset or analysis output. Verify external claims against the original paper or authoritative record. For references, match authors, title, venue, year and DOI to the same edition. Check page ranges against the official proceedings or publisher. Preserve article numbers and leave unavailable pages unset. Keep unresolved checks in review notes.
 
-Before submission, ask the supervisor or co-authors for as many critiques as possible. Each fixed critique is one fewer reviewer objection.
+Use co-author or reviewer feedback when available. Resolve a criticism by checking the evidence and changing only what the evidence warrants.
 
 ## 10. Venue formats (verify against the live author guide)
+
+Use these notes for planning. Verify current article-type requirements before delivery. Keep journal rules separate from the author’s preferred proof layout.
 
 **Cell Press / iScience:**
 - Summary of about 150 words, one paragraph, no references.
@@ -342,15 +367,15 @@ Before submission, ask the supervisor or co-authors for as many critiques as pos
 - Abstract of 300 words or fewer; no keywords.
 - Funding, competing interests and data availability go in the submission form. Never put funding in the manuscript or Acknowledgments.
 - Figures are uploaded separately, with captions in the text after first citation.
-- Supporting information is labelled S1 Fig, S1 Table, S1 Text and S1 Dataset, with captions at the end of the manuscript.
+- Match the journal’s supporting-information labels to the actual file types. Check each end caption against the corresponding file.
 - Disclose AI tools used in the research itself (e.g. code), not only for language editing.
-- Table titles go above the tables; no colour or shading in tables; bold sparingly, explained in a note.
+- Table titles go above the tables. No coloured text or graphics in tables; the LaTeX template allows cell shading. Bold and underline are allowed; explain any highlighting in a table note.
 
 **CV/ML conferences:** Abstract → Introduction with a contributions list → Related work → Method → Experiments (comparison, ablation, demo) → Conclusion with limitations.
 
-## 11. Output contract for each drafting or revision request
+## 11. Deliver the requested revision
 
-1. A compact outline of the section (3–7 bullets), in Chinese if the user writes Chinese.
-2. Revised paragraphs in English, each labelled with its role: opening, challenge, method, advantage, evidence or limitation.
-3. A claim–evidence map, one line per claim: `Claim: ... | Evidence: <figure, table or result file> | Status: supported / needs evidence / weaken`.
-4. A short self-check covering one message per paragraph, flow, terminology consistency, unsupported claims and missing evidence.
+- For a focused edit, return usable prose or edit the requested source directly. Keep outline labels, evidence maps, editorial queries and self-review outside the manuscript. For a full revision, summarize substantive changes and any unresolved evidence or author decisions in the user's language.
+- Maintain one authoritative manuscript source in the chosen format. For a LaTeX project, keep the source and bibliography synchronized and compile through resolved citations and cross-references. Inspect the PDF for missing glyphs, overflow, illegible panels, broken equations and misplaced captions. Distinguish an illustrated reading proof from any submission build with separate figures.
+- For bilingual review, generate both proofs from the same revision. Match claims, numbers, units, figure and table references, panel names and the strength of conclusions across languages. Check the rendered files independently. Respect any private-review designation.
+- Before delivery, compare the title, author information, analysis labels, supporting-file names, data statement and actual availability across the manuscript and requested submission files. Report exactly what was built and checked. Preparing files or a draft conveys no permission to publish them.
