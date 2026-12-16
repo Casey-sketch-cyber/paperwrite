@@ -189,7 +189,7 @@ Numbers and readability in Results (agreed with Gemini after a dense draft):
 - Link Results subsections with one sentence saying why the next check follows.
 - Split sentences over about 40 words or with nested parentheses and dashes.
 - The Introduction's contribution list holds at most one quantitative fact per item (one figure or one paired contrast) and does not repeat the Abstract.
-- For many estimated differences and intervals, consider a forest plot with a reference line. Distinguish any prespecified practical margin from zero.
+- In an empirical study with many estimated differences, consider a forest plot with a reference line, and distinguish any prespecified practical margin from zero. In an AI-methods paper, readers expect one bar per method or a line along an ordered variable; show the same intervals as error bars rather than as a forest plot.
 - Use the prose budget in Section 8 to spot dense passages. Keep essential estimates and uncertainty readable in the text or a cited table. Check the table again after any move.
 
 ### Tables and data figures
@@ -369,7 +369,7 @@ Use these notes for planning. Verify current article-type requirements before de
 - Figures are uploaded separately, with captions in the text after first citation.
 - Match the journal’s supporting-information labels to the actual file types. Check each end caption against the corresponding file.
 - Disclose AI tools used in the research itself (e.g. code), not only for language editing.
-- Table titles go above the tables; no colour or shading in tables; bold sparingly, explained in a note.
+- Table titles go above the tables. No coloured text or graphics in tables; the LaTeX template allows cell shading. Bold and underline are allowed; explain any highlighting in a table note.
 
 **CV/ML conferences:** Abstract → Introduction with a contributions list → Related work → Method → Experiments (comparison, ablation, demo) → Conclusion with limitations.
 

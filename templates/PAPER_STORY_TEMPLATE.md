@@ -67,7 +67,7 @@ Adapt to the venue. For a methods paper, start from this reading order.
 | Claim | Prespecified or post hoc | Sample, comparison and result | Source and location | Qualification needed |
 |---|---|---|---|---|
 
-**References.** Check edition, DOI and pages or article number against the official record. Record unresolved fields here.
+**References.** Cite only entries verified against the original paper or official record; write `[CITE: …]` for anything not yet checked and resolve it before delivery. Check edition, DOI and pages or article number against the official record. Record unresolved fields here.
 
 ## 9. Open evidence tasks
 -
