@@ -4,15 +4,14 @@ A shared paper-writing method for all research projects, usable by Claude, Codex
 
 **Paper-writing skill:** [`skills/research-paper-story-writing/SKILL.md`](skills/research-paper-story-writing/SKILL.md)
 
-What it covers:
+The skill covers the following work.
 
-- story first: a key content map, then the Introduction reasoned backward and then forward;
-- templates for the title, Abstract/Summary, Introduction, Methods, Results, Discussion and Limitations;
-- paragraph and sentence craft: one message per paragraph, flow, reverse outlining, writing with LLM help;
-- readability and flow: one central message, context → content → conclusion in every paragraph (each ends on its takeaway), Gopen & Swan sentence rules, plain words before labels, a measurable readability budget, and a plain-language abstract;
-- a five-dimension adversarial self-review, and a claim–evidence map;
-- venue formats (iScience/Cell Press, MDPI, CV/ML conferences);
-- value judgement: incremental contribution, honest conditional findings, limitations framed as scope.
+- Plan a paper around one contribution and map its claims to evidence.
+- Choose a structure for the paper and explain the method with checkable equations.
+- Edit prose for flow and keep consequential negative findings visible.
+- Choose plots for the comparison and check precision, emphasis and uncertainty.
+- Decide what goes in the manuscript, supplement, code repository and data archive.
+- Review the evidence, verify venue requirements and check final proofs, including bilingual copies when requested.
 
 ## How to use
 
