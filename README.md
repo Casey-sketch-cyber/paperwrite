@@ -23,7 +23,7 @@ It covers the following work.
 
 ## How to use
 
-**Claude:** the skill is installed in the author's Claude account under the same name. This file is the reference copy. When the account copy changes, update it here too, and the other way round. The account copy does not follow this repository by itself: after a change here, zip the skill's folder and upload it in the account's skill settings.
+**Claude:** the skill is installed in the author's Claude account under the same name. This file is the reference copy. When the account copy changes, update it here too, and the other way round. The account copy does not follow this repository by itself: after a change here, ask Claude Code to save the skill to the account, or upload the zipped folder in the account's skill settings. Computers signed in to the account pick up the new version at the next sync.
 
 **Codex / Gemini / GPT, in another project repository:** add one line to that repository's `AGENTS.md` or `GEMINI.md`:
 
