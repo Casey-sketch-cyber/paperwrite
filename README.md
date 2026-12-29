@@ -4,18 +4,26 @@ A shared paper-writing method for all research projects, usable by Claude, Codex
 
 **Paper-writing skill:** [`skills/research-paper-story-writing/SKILL.md`](skills/research-paper-story-writing/SKILL.md)
 
-The skill covers the following work.
+The skill starts with five rules that take priority over everything else in it.
 
-- Plan a paper around one contribution and map its claims to evidence.
+1. **One point.** The whole paper proves one sentence.
+2. **Plain, tightly chained, moderately packaged.**
+3. **No advantage, no mention.** The claim names its condition, and everything that leaves the paper is documented in the repository.
+4. **Two limitations, three at most,** about cost and resources.
+5. **Routine technique gets one sentence.** Seeds, intervals and settings go to the repository.
+
+It covers the following work.
+
+- Find the point in the results, test it against prior work and agree on the story with the author before writing.
 - Choose a structure for the paper and explain the method with checkable equations.
-- Edit prose for flow and keep consequential negative findings visible.
+- Write for flow and measure readability.
 - Choose plots for the comparison and check precision, emphasis and uncertainty.
 - Decide what goes in the manuscript, supplement, code repository and data archive.
 - Review the evidence, verify venue requirements and check final proofs, including bilingual copies when requested.
 
 ## How to use
 
-**Claude:** the skill is installed in the author's Claude account under the same name. This file is the reference copy. When the account copy changes, update it here too, and the other way round.
+**Claude:** the skill is installed in the author's Claude account under the same name. This file is the reference copy. When the account copy changes, update it here too, and the other way round. The account copy does not follow this repository by itself: after a change here, ask Claude Code to save the skill to the account, or upload the zipped folder in the account's skill settings. Computers signed in to the account pick up the new version at the next sync.
 
 **Codex / Gemini / GPT, in another project repository:** add one line to that repository's `AGENTS.md` or `GEMINI.md`:
 
@@ -30,7 +38,7 @@ Then keep the project-specific content in the project repository: a `docs/PAPER_
 
 ## Tools
 
-- [`tools/readability_report.py`](tools/readability_report.py): reports, per section of a Markdown manuscript, the mean and maximum sentence length, the share of sentences over 35 words, numbers per 100 words and technical labels per 100 words. Usage: `python tools/readability_report.py manuscript.md`. Edit the `LABELS` list for each paper.
+- [`tools/readability_report.py`](tools/readability_report.py): reports, per section of a LaTeX or Markdown manuscript, the mean and maximum sentence length, the share of sentences over 35 words, numbers and technical labels per 100 words, and bracketed intervals in the prose. It names the sections that exceed the limits of the skill. Usage: `python tools/readability_report.py manuscript.tex --labels "term one,term two"`, with the paper's own technical terms as labels.
 
 ## Sources and credit
 
